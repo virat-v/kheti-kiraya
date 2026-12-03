@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KhetiKiraya – Local Farm Equipment Rental</title>
+<style>
+:root{--g:#2e6b34;--g2:#e6f1e3;--bg:#f6f4ec;--ink:#1d2a1f;--mut:#566559;--line:#d6d9cb;--amb:#9a5200;--amb2:#fff1d6;--red:#b3261e;--red2:#fde8e6;--blue:#1f5fa8;--blue2:#e3eefb}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",sans-serif}
+body.big{font-size:19px}
+#app{max-width:760px;margin:0 auto;padding-bottom:140px}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.tile{min-height:78px;border:1.5px solid #aeb5a2;background:#fff;border-radius:12px;font-weight:700;font-size:.8em;padding:6px 2px;line-height:1.2}
+.tile span{display:block;font-size:2em;line-height:1.15}
+.tile[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+.stick{position:fixed;left:0;right:0;bottom:60px;z-index:5;background:#fff;border-top:1px solid var(--line);padding:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px;max-width:760px;margin:0 auto;box-shadow:0 -2px 8px rgba(0,0,0,.1)}
+:focus-visible{outline:3px solid #1f5fa8;outline-offset:2px}
+.top{position:sticky;top:0;z-index:5;background:var(--g);color:#fff;padding:8px 12px}
+.top .row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.1em;flex:1;min-width:120px}
+.top select,.top .tg{background:#fff;color:var(--ink);border:0;border-radius:8px;padding:6px 8px;min-height:36px}
+.top .tg{font-weight:700}
+.top .tg[aria-pressed=true]{background:#ffd966}
+.seg{display:flex;margin-top:8px;background:rgba(0,0,0,.22);border-radius:10px;padding:3px}
+.seg button{flex:1;border:0;background:transparent;color:#fff;padding:9px;border-radius:8px;font-weight:700;min-height:44px}
+.seg button[aria-pressed=true]{background:#fff;color:var(--g)}
+main{padding:12px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:12px}
+h2{margin:4px 0 10px;font-size:1.25em}h3{margin:0 0 6px;font-size:1.05em}
+.mut{color:var(--mut)}.sm{font-size:.88em}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{display:block;font-weight:600;font-size:.9em;margin:8px 0 3px}
+select,input[type=text],input[type=number],input[type=date],textarea{width:100%;border:1.5px solid #aeb5a2;border-radius:10px;padding:9px 10px;background:#fff;min-height:44px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scroll-snap-type:x proximity}
+.chip{flex:0 0 auto;border:1.5px solid #aeb5a2;background:#fff;border-radius:999px;padding:8px 14px;min-height:44px;font-weight:600;scroll-snap-align:start}
+.chip[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.btn{border:0;background:var(--g);color:#fff;border-radius:10px;padding:10px 16px;font-weight:700;min-height:44px}
+.btn.sec{background:#fff;color:var(--g);border:1.5px solid var(--g)}
+.btn.red{background:var(--red)}.btn.full{width:100%}
+.btn[disabled]{background:#b9c1b4;color:#fff;cursor:not-allowed}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.badge{display:inline-flex;align-items:center;gap:4px;font-size:.78em;font-weight:700;border-radius:999px;padding:2px 9px;background:#eef0e8;border:1px solid var(--line);margin:2px 4px 2px 0;white-space:nowrap}
+.badge.ok{background:var(--g2);border-color:#a9cfa4;color:#1f4e25}
+.badge.warn{background:var(--amb2);border-color:#e8c27a;color:var(--amb)}
+.badge.bad{background:var(--red2);border-color:#e7a9a4;color:var(--red)}
+.badge.info{background:var(--blue2);border-color:#a8c6ea;color:var(--blue)}
+.item{display:flex;gap:10px;cursor:pointer}
+.item.dim{opacity:.75}
+.thumb{flex:0 0 84px;height:84px;border-radius:12px;background:var(--g2);display:grid;place-items:center;font-size:38px;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.hero{height:150px;font-size:64px;border-radius:14px;margin-bottom:10px}
+.price{font-weight:800;font-size:1.15em;color:var(--g)}
+.item .info{flex:1;min-width:0}
+.item .t{font-weight:700}
+.av{margin-top:4px;font-size:.9em;font-weight:600}
+.av.ok{color:#1f6b2a}.av.no{color:var(--red)}.av.pd{color:var(--amb)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;margin:8px 0}
+.facts div{font-size:.92em}.facts b{display:block;font-size:.76em;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
+.calh{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.calh button{border:1.5px solid #aeb5a2;background:#fff;border-radius:10px;width:44px;height:44px;font-size:1.3em}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cg .w{text-align:center;font-size:.75em;color:var(--mut);font-weight:700}
+.cg button{height:44px;border-radius:8px;border:1.5px solid transparent;background:#fff;font-weight:600;padding:0;position:relative}
+.cg button.free{background:var(--g2);border-color:#a9cfa4}
+.cg button.pend{background:var(--amb2);border:1.5px dashed #c98a1f;color:var(--amb)}
+.cg button.booked{background:#e9d6d4;color:#7a2b25;text-decoration:line-through}
+.cg button.off,.cg button.past{background:#f0f0ec;color:#9aa293}
+.cg button.sel{background:var(--g);border-color:var(--g);color:#fff;text-decoration:none}
+.leg{display:flex;flex-wrap:wrap;gap:10px;font-size:.8em;margin-top:8px}
+.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px;border:1.5px solid transparent}
+.msg{border-radius:10px;padding:9px 11px;margin:8px 0;font-size:.92em}
+.msg.ok{background:var(--g2)}.msg.warn{background:var(--amb2);color:#6b3a00}.msg.bad{background:var(--red2);color:#7a1b15}.msg.info{background:var(--blue2);color:#16457a}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:6}
+.nav div{display:flex;width:100%;max-width:760px}
+.nav button{flex:1;border:0;background:#fff;padding:8px 4px;min-height:60px;font-weight:700;color:var(--mut);position:relative}
+.nav button[aria-pressed=true]{color:var(--g);box-shadow:inset 0 3px 0 var(--g)}
+.nav .n{position:absolute;top:4px;margin-left:6px;background:var(--red);color:#fff;border-radius:999px;font-size:.7em;padding:1px 6px}
+#toast{position:fixed;left:12px;right:12px;bottom:130px;max-width:520px;margin:0 auto;background:#1d2a1f;color:#fff;border-radius:12px;padding:12px 14px;z-index:20;display:none;font-weight:600}
+#toast.on{display:block}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:#fff;width:100%;max-width:760px;max-height:88vh;overflow:auto;border-radius:18px 18px 0 0;padding:14px}
+table{border-collapse:collapse;width:100%;font-size:.9em}
+td,th{border-bottom:1px solid var(--line);padding:7px 5px;text-align:left;vertical-align:top}
+th{font-size:.8em;color:var(--mut)}
+.stars{color:#b87a00;letter-spacing:1px}
+.contact{background:var(--g2);border:1.5px solid #a9cfa4;border-radius:12px;padding:10px;margin-top:8px}
+.locked{background:#f0f0ec;border:1.5px dashed #aeb5a2;border-radius:12px;padding:10px;margin-top:8px;color:var(--mut)}
+.back{border:0;background:none;color:var(--g);font-weight:700;padding:8px 0;min-height:44px}
+.demo{background:var(--blue2);color:#16457a;border-radius:12px;padding:10px 12px;font-size:.9em;margin-bottom:12px}
+.foot{text-align:center;font-size:.8em;color:var(--mut);margin:16px 0}
+.check{display:flex;gap:8px;align-items:center;font-weight:600;margin:10px 0}
+.check input{width:22px;height:22px}
+@media (prefers-reduced-motion:no-preference){.card{transition:box-shadow .15s}.card:hover{box-shadow:0 2px 8px rgba(0,0,0,.08)}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script>
+"use strict";
+/* ---------- helpers ---------- */
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>{const x=new Date(d);return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0')};
+const today=new Date();today.setHours(0,0,0,0);
+const off=n=>{const d=new Date(today);d.setDate(d.getDate()+n);return iso(d)};
+const parse=s=>{const a=s.split('-').map(Number);return new Date(a[0],a[1]-1,a[2])};
+const nextDay=s=>{const d=parse(s);d.setDate(d.getDate()+1);return iso(d)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const nDays=(a,b)=>Math.round((parse(b)-parse(a))/864e5)+1;
+const rs=n=>'₹'+Number(n).toLocaleString('en-IN');
+
+/* ---------- i18n (English + Hindi; falls back to English) ---------- */
+const HI={'Find equipment':'उपकरण खोजें','My requests':'मेरे अनुरोध','My equipment':'मेरे उपकरण','Requests':'अनुरोध','Farmer':'किसान','Owner':'मालिक',
+'Tractor':'ट्रैक्टर','Harvester':'हार्वेस्टर','Seed drill':'सीड ड्रिल','Water pump':'पानी का पंप','Rotavator':'रोटावेटर','Sprayer':'स्प्रेयर','All':'सभी',
+'Your village':'आपका गांव','Max distance':'अधिकतम दूरी','Any':'कोई भी','From':'से','To':'तक','Per day':'प्रति दिन','Condition':'हालत',
+'Excellent':'बहुत अच्छा','Good':'अच्छा','Fair':'ठीक-ठाक','Available':'उपलब्ध','Send request':'अनुरोध भेजें','Pending':'प्रतीक्षा में','Accepted':'स्वीकृत',
+'Declined':'अस्वीकृत','Completed':'पूरा हुआ','Cancelled':'रद्द','Accept':'स्वीकार करें','Decline':'अस्वीकार करें','Compare':'तुलना करें','Back':'वापस',
+'Data saver':'डेटा बचत','Sort by':'क्रम','Nearest':'सबसे पास','Cheapest':'सबसे सस्ता','Best rated':'सबसे अच्छी रेटिंग','Verified only':'केवल सत्यापित',
+'Intended use':'उपयोग','Number of acres':'एकड़','Pickup':'खुद ले जाऊंगा','Delivery':'डिलीवरी','Estimated cost':'अनुमानित खर्च','Owner contact':'मालिक का संपर्क',
+'Shown after the owner accepts your request':'मालिक के स्वीकार करने के बाद दिखेगा','Add equipment':'उपकरण जोड़ें','Edit':'बदलें','Save':'सहेजें','Price per day':'किराया प्रति दिन',
+'Select dates on the calendar':'कैलेंडर पर तारीख चुनें','Free':'खाली','Booked':'बुक','Not offered':'उपलब्ध नहीं','Nearby alternatives':'पास के विकल्प','Report':'शिकायत',
+'Reviews':'समीक्षाएं','Distance (approx.)':'दूरी (लगभग)','Next free':'अगली खाली तारीख','ID verified':'पहचान सत्यापित','Inspected':'जांचा हुआ','Not yet inspected':'अभी जांच नहीं हुई',
+'Large text':'बड़े अक्षर','Choose equipment':'उपकरण चुनें','Results':'परिणाम','Notes':'टिप्पणी','Cancel request':'अनुरोध रद्द करें','Mark completed':'पूरा हुआ चिह्नित करें','Submit review':'समीक्षा भेजें'};
+Object.assign(HI,{'Service area':'सेवा क्षेत्र','Handover':'सौंपने का तरीका','Offered':'उपलब्ध अवधि','Clear dates':'तारीखें हटाएं','Clear filters':'फ़िल्टर हटाएं','Today':'आज','Tomorrow':'कल','Next 3 days':'अगले 3 दिन','Next 7 days':'अगले 7 दिन','Quick dates':'जल्दी तारीख चुनें','Call owner':'मालिक को फोन करें','Message to owner (optional)':'मालिक के लिए संदेश (वैकल्पिक)','Request sent!':'अनुरोध भेज दिया गया!','Dismiss':'ठीक है','Total':'कुल',
+'Tap the first day you need it':'① जिस दिन से चाहिए, उस दिन पर टैप करें','Tap the last day, or choose how long':'② आखिरी दिन पर टैप करें, या कितने दिन चाहिए चुनें','1 day':'1 दिन','2 days':'2 दिन','3 days':'3 दिन','1 week':'1 सप्ताह',
+'These dates are free.':'ये तारीखें खाली हैं।','Some of these days are already booked.':'इनमें से कुछ दिन पहले से बुक हैं।','Some days are outside the dates this owner offers.':'कुछ दिन मालिक की उपलब्ध अवधि के बाहर हैं।','Free, but another farmer has already asked for some of these days. The owner will decide.':'खाली है, पर दूसरे किसान ने कुछ दिन मांगे हैं। मालिक तय करेंगे।',
+'Use these dates':'ये तारीखें चुनें','Other options':'दूसरे विकल्प','Requested':'अनुरोधित','ID not verified':'पहचान सत्यापित नहीं','Pause':'रोकें','Publish':'प्रकाशित करें','Published':'प्रकाशित','Paused':'रोका हुआ',
+'No equipment matches. Try a larger distance, a different type, or turn off “Verified only”.':'कोई उपकरण नहीं मिला। दूरी बढ़ाएं, दूसरा प्रकार चुनें, या “केवल सत्यापित” हटाएं।',
+'Rental only. Fuel and driver are agreed with the owner. Payment is made directly to the owner.':'सिर्फ किराया। डीज़ल और ड्राइवर मालिक से तय करें। भुगतान सीधे मालिक को करें।',
+'Waiting for the owner. Your contact details are not shared until the owner accepts.':'मालिक के जवाब का इंतज़ार है। स्वीकार करने तक आपका संपर्क साझा नहीं होता।',
+'The owner reviews it (usually within a day). The status here changes to Accepted or Declined. Once accepted, the owner’s phone number appears here.':'मालिक इसे देखेंगे (आमतौर पर एक दिन में)। यहां स्थिति “स्वीकृत” या “अस्वीकृत” हो जाएगी। स्वीकार होने पर मालिक का फोन नंबर यहां दिखेगा।'});
+Object.assign(HI,{'More filters':'और फ़िल्टर','Best match':'सबसे अच्छा विकल्प','Listen':'सुनें','Tap again to confirm':'पक्का करने के लिए फिर टैप करें','Pickup or delivery':'खुद ले जाएं या डिलीवरी','Pick dates':'तारीख चुनें','New':'नया','requests waiting':'अनुरोध प्रतीक्षा में'});
+const t=(k,v)=>{let s=(S.lang==='hi'&&HI[k])||k;if(v)for(const x in v)s=s.replace('{'+x+'}',v[x]);return s};
+const loc=()=>S.lang==='hi'?'hi-IN':'en-IN';
+const fmt=s=>parse(s).toLocaleDateString(loc(),{day:'numeric',month:'short'});
+
+/* ---------- sample data (dates are relative to today) ---------- */
+const VIL={Rampur:[0,0],Kishanpur:[8,3],Devgaon:[-6,9],Sundarpur:[14,-5],Hariyali:[3,-12],Mohanpur:[-10,-4],Bhagwanpur:[20,8]};
+const dist=(a,b)=>a===b?1:Math.max(1,Math.round(Math.hypot(VIL[a][0]-VIL[b][0],VIL[a][1]-VIL[b][1])*1.3));
+const TYPES={Tractor:'🚜',Harvester:'🌾','Seed drill':'🌱','Water pump':'💧',Rotavator:'⚙️',Sprayer:'🧴'};
+const CONDS=['Excellent','Good','Fair'];
+const USES=['Land preparation','Sowing','Irrigation','Spraying','Harvesting','Transport','Other'];
+const DEFUSE={Tractor:'Land preparation',Rotavator:'Land preparation',Harvester:'Harvesting','Seed drill':'Sowing','Water pump':'Irrigation',Sprayer:'Spraying'};
+let OWN,LST,REQS,REVS,SEQ;
+function initData(){
+ OWN={o1:{name:'Suresh Patel',phone:'98765 00101',id:true,since:2022,done:34},o2:{name:'Kisan Seva Kendra',phone:'98765 00102',id:true,since:2021,done:112},
+  o3:{name:'Mohan Lal',phone:'98765 00103',id:false,since:2025,done:2},o4:{name:'Gurpreet Singh',phone:'98765 00104',id:true,since:2023,done:19},
+  o5:{name:'Sundarpur Farmers Group',phone:'98765 00105',id:true,since:2022,done:41},o6:{name:'Ravi Kumar',phone:'98765 00106',id:true,since:2024,done:11},o7:{name:'Bhola Prasad',phone:'98765 00107',id:false,since:2025,done:0}};
+ const L=(id,owner,type,name,village,price,cond,insp,radius,deliv,fee,from,to,blocked,desc)=>({id,owner,type,name,village,price,cond,insp,radius,delivery:deliv,fee,from,to,blocked:blocked||[],desc,active:true,photo:''});
+ LST=[
+  L('l1','o1','Tractor','Mahindra 45 HP tractor','Rampur',1800,'Excellent',true,25,true,300,off(0),off(60),[[off(6),off(8)]],'Serviced in October. Diesel is paid by the renter. Driver available for +₹500/day.'),
+  L('l2','o1','Rotavator','6-ft rotavator','Rampur',900,'Good',true,25,false,0,off(0),off(45),[[off(3),off(4)]],'Fits 35 HP and above tractors. Blades replaced this year.'),
+  L('l3','o2','Harvester','Combine harvester (wheat/paddy)','Kishanpur',7000,'Good',true,40,true,800,off(5),off(120),[[off(20),off(30)]],'Operator included. Fuel extra. Book early for harvest season.'),
+  L('l4','o3','Seed drill','9-row seed drill','Devgaon',700,'Good',false,15,false,0,off(0),off(30),[],'Works with wheat, mustard and gram. Pickup from my farm.'),
+  L('l5','o4','Water pump','5 HP diesel water pump','Hariyali',350,'Fair',false,20,true,100,off(0),off(90),[[off(1),off(2)]],'Includes 30 m pipe. Priming needed on first start.'),
+  L('l6','o3','Tractor','Swaraj 35 HP tractor','Devgaon',1500,'Fair',false,15,false,0,off(2),off(40),[[off(2),off(10)]],'Older tractor, runs well. Short rentals preferred.'),
+  L('l7','o5','Sprayer','Power sprayer (tank 100 L)','Sundarpur',400,'Good',true,30,false,0,off(0),off(75),[],'Managed by the farmers group. Rinse the tank before returning.'),
+  L('l8','o6','Tractor','Sonalika 50 HP with trolley','Mohanpur',2000,'Excellent',true,30,true,400,off(0),off(80),[],'Trolley included for transport. Experienced driver can be arranged.'),
+  L('l9','o7','Water pump','3 HP electric water pump','Bhagwanpur',300,'Good',false,20,false,0,off(0),off(60),[],'Needs a 3-phase connection. Pickup only.'),
+  L('l10','o6','Seed drill','Zero-till seed drill','Mohanpur',800,'Excellent',true,30,true,300,off(0),off(50),[[off(12),off(14)]],'Saves a tillage pass. Calibrated this season.')];
+ SEQ=10;
+ REQS=[
+  {id:'r1',lid:'l1',fid:'f2',fname:'Ramesh Yadav',fvil:'Kishanpur',s:off(10),e:off(12),use:'Land preparation',acres:6,handover:'delivery',status:'pending',note:'Need it early morning on the first day.',ownerNote:''},
+  {id:'r2',lid:'l1',fid:'f3',fname:'Sunita Devi',fvil:'Devgaon',s:off(11),e:off(11),use:'Transport',acres:0,handover:'pickup',status:'pending',note:'',ownerNote:''},
+  {id:'r3',lid:'l5',fid:'f1',fname:'Anita Devi',fvil:'Kishanpur',s:off(-12),e:off(-10),use:'Irrigation',acres:3,handover:'pickup',status:'completed',note:'',ownerNote:'Pump is at the main gate.',reviewed:false},
+  {id:'r4',lid:'l8',fid:'f1',fname:'Anita Devi',fvil:'Kishanpur',s:off(18),e:off(19),use:'Transport',acres:0,handover:'delivery',status:'accepted',note:'',ownerNote:'Driver will call you the evening before.'}];
+ REVS={l1:[{n:'Ramesh Y.',s:5,c:'Came on time and the tractor was in very good shape.'},{n:'Kavita R.',s:4,c:'Good machine. Fuel tank was half full.'}],
+  l3:[{n:'Mahesh T.',s:5,c:'Operator was skilled. Harvest finished in one day.'}],l8:[{n:'Dilip S.',s:5,c:'Trolley was clean and the owner was helpful.'}],
+  l5:[{n:'Jaswant K.',s:3,c:'Works, but took a few tries to start.'}],l7:[{n:'Pooja M.',s:4,c:'Affordable and easy to coordinate.'}]};
+}
+initData();
+
+/* ---------- state ---------- */
+const S={role:'farmer',tab:'find',lang:'en',lite:false,big:false,home:'Kishanpur',me:'f1',myName:'Anita Devi',ownerId:'o1',
+ filt:{type:'',km:0,from:'',to:'',sort:'near',ver:false},cmp:[],view:null,cal:{y:today.getFullYear(),m:today.getMonth()},sel:{s:'',e:''},
+ form:{use:'Land preparation',acres:'',handover:'pickup',note:''},notes:{},rev:{},draft:null,editId:null,modal:null,toast:'',hideDemo:false,more:false,confirm:'',listY:0,restore:null,focus:false,justSent:null,err:''};
+try{const P=JSON.parse(localStorage.getItem('kk')||'{}');if(P.lang)S.lang=P.lang;S.lite=!!P.lite;S.big=!!P.big;if(P.home&&VIL[P.home])S.home=P.home}catch(e){}
+function save(){try{localStorage.setItem('kk',JSON.stringify({lang:S.lang,lite:S.lite,big:S.big,home:S.home}))}catch(e){}}
+
+/* ---------- availability logic ---------- */
+const byId=id=>LST.find(l=>l.id===id);
+const reqsFor=(id,st)=>REQS.filter(r=>r.lid===id&&st.includes(r.status));
+function dayState(L,d){
+ if(d<off(0))return'past';
+ if(d<L.from||d>L.to)return'off';
+ if(L.blocked.some(b=>d>=b[0]&&d<=b[1]))return'booked';
+ if(reqsFor(L.id,['accepted']).some(r=>d>=r.s&&d<=r.e))return'booked';
+ if(reqsFor(L.id,['pending']).some(r=>d>=r.s&&d<=r.e))return'pend';
+ return'free';
+}
+function rangeCheck(L,s,e){
+ if(!s||!e||e<s)return{ok:false,reason:'order',pend:false};
+ if(nDays(s,e)>30)return{ok:false,reason:'long',pend:false};
+ let reason='',pend=false;
+ for(let d=s;d<=e;d=nextDay(d)){const st=dayState(L,d);if(st==='past'||st==='off'||st==='booked'){reason=reason||st}else if(st==='pend')pend=true}
+ return{ok:!reason,reason,pend};
+}
+function nextFree(L,n,from){
+ let s=from>off(0)?from:off(0);
+ for(let i=0;i<400&&s<=L.to;i++,s=nextDay(s)){if(rangeCheck(L,s,addDays(s,n-1)).ok)return s}
+ return null;
+}
+const rating=L=>{const r=REVS[L.id];return r&&r.length?r.reduce((a,x)=>a+x.s,0)/r.length:null};
+function alternatives(L,s,e){
+ return LST.filter(x=>x.active&&x.id!==L.id&&x.type===L.type&&rangeCheck(x,s,e).ok)
+  .sort((a,b)=>dist(S.home,a.village)-dist(S.home,b.village)).slice(0,3);
+}
+const cost=(L,s,e,h)=>nDays(s,e)*L.price+(h==='delivery'&&L.delivery?L.fee:0);
+
+/* ---------- small renderers ---------- */
+const stars=n=>'<span class="stars" aria-label="'+n.toFixed(1)+' of 5">'+'★'.repeat(Math.round(n))+'☆'.repeat(5-Math.round(n))+'</span> '+n.toFixed(1);
+const stBadge=s=>({pending:'<span class="badge warn">⏳ '+t('Pending')+'</span>',accepted:'<span class="badge ok">✓ '+t('Accepted')+'</span>',declined:'<span class="badge bad">✕ '+t('Declined')+'</span>',completed:'<span class="badge info">🏁 '+t('Completed')+'</span>',cancelled:'<span class="badge">'+t('Cancelled')+'</span>'}[s]);
+const thumb=(L,cls)=>'<div class="thumb '+(cls||'')+'">'+(L.photo&&!S.lite?'<img alt="'+esc(L.name)+'" src="'+L.photo+'">':TYPES[L.type])+'</div>';
+function trust(L){
+ const o=OWN[L.owner];
+ return (o.id?'<span class="badge ok">🪪 '+t('ID verified')+'</span>':'<span class="badge warn">🪪 '+t('ID not verified')+'</span>')+
+  (L.insp?'<span class="badge ok">🔧 '+t('Inspected')+'</span>':'<span class="badge warn">🔧 '+t('Not yet inspected')+'</span>')+
+  '<span class="badge">'+o.done+' rentals</span>';
+}
+function availLine(L){
+ const f=S.filt;
+ if(f.from&&f.to&&f.to>=f.from){
+  const c=rangeCheck(L,f.from,f.to);
+  if(c.ok)return'<div class="av '+(c.pend?'pd':'ok')+'">'+(c.pend?'⚠ Free, but another farmer has requested these dates':'✓ '+t('Available')+' '+fmt(f.from)+' – '+fmt(f.to))+'</div>';
+  const nf=nextFree(L,nDays(f.from,f.to),f.from);
+  return'<div class="av no">✕ Not available for your dates'+(nf?' · '+t('Next free')+': '+fmt(nf):'')+'</div>';
+ }
+ const nf=nextFree(L,1,off(0));
+ return'<div class="av '+(nf===off(0)?'ok':'pd')+'">'+(nf===off(0)?'✓ '+t('Available')+' today':nf?t('Next free')+': '+fmt(nf):'No free dates')+'</div>';
+}
+function card(L,best){
+ const d=dist(S.home,L.village),r=rating(L),inArea=d<=L.radius,f=S.filt;
+ const un=f.from&&f.to&&f.to>=f.from&&!rangeCheck(L,f.from,f.to).ok;
+ return'<div class="card item'+(un?' dim':'')+'" data-act="open" data-id="'+L.id+'" role="button" tabindex="0" aria-label="'+esc(L.name)+'">'+thumb(L)+
+ '<div class="info">'+(best?'<span class="badge ok">⭐ '+t('Best match')+'</span>':'')+'<div class="t">'+esc(L.name)+'</div><div class="mut sm">'+t(L.type)+' · '+esc(L.village)+' · ~'+d+' km</div>'+
+ '<div><span class="price">'+rs(L.price)+'</span> <span class="mut sm">/ '+t('Per day').toLowerCase()+'</span>'+(f.from&&f.to&&f.to>=f.from?' <span class="sm">· <b>'+t('Total')+' '+rs(cost(L,f.from,f.to,'pickup'))+'</b> ('+nDays(f.from,f.to)+')</span>':'')+'</div>'+
+ '<div><span class="badge '+(L.cond==='Excellent'?'ok':L.cond==='Fair'?'warn':'')+'">'+t(L.cond)+'</span>'+
+ (OWN[L.owner].id?'<span class="badge ok">✓ '+t('ID verified')+'</span>':'')+(L.insp?'<span class="badge ok">✓ '+t('Inspected')+'</span>':'')+
+ (L.delivery?'<span class="badge info">🚚 '+t('Delivery')+'</span>':'')+(inArea?'':'<span class="badge warn">Outside service area</span>')+
+ (r?'<span class="badge">★ '+r.toFixed(1)+'</span>':'<span class="badge">New</span>')+'</div>'+availLine(L)+
+ '<label class="check" style="margin:6px 0 0;font-size:.85em" data-stop="1"><input type="checkbox" data-act="cmp" data-id="'+L.id+'" '+(S.cmp.includes(L.id)?'checked':'')+'> '+t('Compare')+'</label></div></div>';
+}
+
+/* ---------- views ---------- */
+function vFind(){
+ const f=S.filt;let h=S.hideDemo?'':'<div class="demo">Prototype with sample data. Try: search → open an item → pick dates → send request. Then switch to <b>Owner</b> at the top to accept or decline it. <button class="back sm" data-act="hidedemo" style="min-height:32px">'+t('Dismiss')+'</button></div>';
+ h+='<div class="card"><h2>'+t('Find equipment')+'</h2><label for="hv">📍 '+t('Your village')+'</label><select id="hv" data-f="home" data-r="1">'+Object.keys(VIL).map(v=>'<option '+(v===S.home?'selected':'')+'>'+v+'</option>').join('')+'</select>'+
+  '<label>'+t('Choose equipment')+'</label><div class="tiles" role="group">'+[['',t('All'),'🔎']].concat(Object.keys(TYPES).map(k=>[k,t(k),TYPES[k]])).map(x=>'<button class="tile" aria-pressed="'+(f.type===x[0])+'" data-act="type" data-v="'+x[0]+'"><span>'+x[2]+'</span>'+x[1]+'</button>').join('')+'</div>'+
+  '<div class="row2"><div><label for="df">'+t('From')+'</label><input type="date" id="df" min="'+off(0)+'" value="'+f.from+'" data-f="filt.from" data-r="1"></div>'+
+  '<div><label for="dt">'+t('To')+'</label><input type="date" id="dt" min="'+(f.from||off(0))+'" value="'+f.to+'" data-f="filt.to" data-r="1"></div></div>'+
+  '<div class="chips" role="group" aria-label="'+t('Quick dates')+'" style="padding-top:8px">'+[['Today',0,1],['Tomorrow',1,1],['Next 3 days',0,3],['Next 7 days',0,7]].map(q=>'<button class="chip" aria-pressed="'+(f.from===off(q[1])&&f.to===off(q[1]+q[2]-1))+'" data-act="quick" data-a="'+q[1]+'" data-n="'+q[2]+'">'+t(q[0])+'</button>').join('')+(f.from||f.to?'<button class="chip" data-act="cleard">✕ '+t('Clear dates')+'</button>':'')+'</div>'+
+  '<button class="chip" data-act="more" aria-expanded="'+S.more+'">⚙ '+t('More filters')+' '+(S.more?'▲':'▼')+'</button>'+
+  (S.more?'<div class="row2"><div><label for="km">'+t('Max distance')+'</label><select id="km" data-f="filt.km" data-r="1" data-n="1">'+[[0,t('Any')],[10,'10 km'],[20,'20 km'],[35,'35 km']].map(o=>'<option value="'+o[0]+'" '+(f.km==o[0]?'selected':'')+'>'+o[1]+'</option>').join('')+'</select></div>'+
+  '<div><label for="so">'+t('Sort by')+'</label><select id="so" data-f="filt.sort" data-r="1">'+[['near',t('Nearest')],['price',t('Cheapest')],['rate',t('Best rated')]].map(o=>'<option value="'+o[0]+'" '+(f.sort===o[0]?'selected':'')+'>'+o[1]+'</option>').join('')+'</select></div></div>'+
+  '<label class="check"><input type="checkbox" data-f="filt.ver" data-r="1" '+(f.ver?'checked':'')+'> '+t('Verified only')+'</label>':'')+'</div>';
+ let items=LST.filter(l=>l.active&&(!f.type||l.type===f.type)&&(!f.km||dist(S.home,l.village)<=f.km)&&(!f.ver||OWN[l.owner].id));
+ const hasD=f.from&&f.to&&f.to>=f.from;
+ const un=l=>hasD&&!rangeCheck(l,f.from,f.to).ok;
+ const key=l=>f.sort==='price'?l.price:f.sort==='rate'?-(rating(l)||0):dist(S.home,l.village);
+ items.sort((a,b)=>(un(a)-un(b))||(key(a)-key(b)));
+ h+='<h3 aria-live="polite">'+t('Results')+' ('+items.length+') · 📍 '+esc(S.home)+'</h3>';
+ if(f.from&&f.to&&f.to<f.from)h+='<div class="msg bad">The end date is before the start date.</div>';
+ if(!items.length)h+='<div class="msg warn">'+t('No equipment matches. Try a larger distance, a different type, or turn off “Verified only”.')+'<div class="btns"><button class="btn" data-act="clearf">'+t('Clear filters')+'</button></div></div>';
+ else if(hasD&&items.every(un)){
+  const free=LST.filter(l=>l.active&&rangeCheck(l,f.from,f.to).ok&&(!f.type||l.type===f.type));
+  h+='<div class="msg warn">Nothing matching is free for those dates. '+(free.length?'Here are other types free on those dates: '+free.slice(0,3).map(l=>esc(l.name)).join(', ')+'.':'Try shifting your dates—see “Next free” on each item.')+'</div>';
+ }
+ h+=items.map((l,i)=>card(l,i===0&&items.length>1&&!un(l))).join('');
+ if(S.cmp.length>1)h+='<div style="position:sticky;bottom:70px"><button class="btn full" data-act="cmpopen">'+t('Compare')+' ('+S.cmp.length+')</button></div>';
+ return h;
+}
+
+function calHtml(L){
+ const y=S.cal.y,m=S.cal.m,first=new Date(y,m,1),n=new Date(y,m+1,0).getDate();
+ const wd=[...Array(7)].map((_,i)=>new Date(2024,0,7+i).toLocaleDateString(loc(),{weekday:'narrow'}));
+ let h='<div class="calh"><button data-act="cprev" aria-label="Previous month">‹</button><b>'+first.toLocaleDateString(loc(),{month:'long',year:'numeric'})+'</b><button data-act="cnext" aria-label="Next month">›</button></div><div class="cg">'+wd.map(w=>'<div class="w">'+w+'</div>').join('');
+ for(let i=0;i<first.getDay();i++)h+='<i></i>';
+ for(let d=1;d<=n;d++){
+  const k=iso(new Date(y,m,d)),st=dayState(L,k),sel=S.sel.s&&k>=S.sel.s&&k<=(S.sel.e||S.sel.s),dis=st==='past'||st==='off';
+  const lab=k+': '+({free:'free',pend:'requested by another farmer',booked:'booked',off:'not offered',past:'past'}[st]);
+  h+='<button class="'+(sel?'sel':st)+'" '+(dis?'disabled':'')+' data-act="day" data-d="'+k+'" aria-label="'+lab+'">'+(st==='booked'&&!sel?'✕':d)+'</button>';
+ }
+ return h+'</div><div class="leg"><span><i style="background:var(--g2);border-color:#a9cfa4"></i>'+t('Free')+'</span><span><i style="background:var(--amb2);border:1.5px dashed #c98a1f"></i>'+t('Requested')+'</span><span><i style="background:#e9d6d4"></i>'+t('Booked')+' ✕</span><span><i style="background:#f0f0ec"></i>'+t('Not offered')+'</span></div>';
+}
+
+function vDetail(L){
+ const d=dist(S.home,L.village),o=OWN[L.owner],r=rating(L),F=S.form,sel=S.sel;
+ let h='<button class="back" data-act="back">← '+t('Back')+'</button><div class="card">'+thumb(L,'hero')+'<h2 style="margin:0">'+esc(L.name)+'</h2><div class="mut">'+t(L.type)+' · '+esc(L.village)+'</div>'+
+ '<div style="margin:6px 0"><span class="price" style="font-size:1.5em">'+rs(L.price)+'</span> <span class="mut">/ '+t('Per day').toLowerCase()+'</span></div>'+
+ '<div>'+trust(L)+(r?'<span class="badge">'+stars(r)+'</span>':'')+'</div>'+('speechSynthesis' in window?'<div class="btns" style="margin:4px 0"><button class="chip" data-act="speak" data-id="'+L.id+'">🔊 '+t('Listen')+'</button></div>':'')+
+ '<div class="facts"><div><b>'+t('Condition')+'</b>'+t(L.cond)+'</div><div><b>'+t('Distance (approx.)')+'</b>~'+d+' km from '+esc(S.home)+'</div>'+
+ '<div><b>'+t('Service area')+'</b>Within '+L.radius+' km'+(d>L.radius?' <span class="badge warn">you are outside</span>':'')+'</div>'+
+ '<div><b>'+t('Pickup or delivery')+'</b>Pickup'+(L.delivery?' or delivery (+'+rs(L.fee)+')':' only')+'</div>'+
+ '<div><b>'+t('Offered')+'</b>'+fmt(L.from)+' – '+fmt(L.to)+'</div><div><b>'+t('Owner')+'</b>'+esc(o.name)+' · since '+o.since+'</div></div>'+
+ (L.desc?'<p class="sm">'+esc(L.desc)+'</p>':'')+
+ (d>L.radius&&!L.delivery?'<div class="msg warn">Your village is outside this owner’s service area and delivery is not offered. Ask first, or pick a closer item.</div>':'')+
+ '<h3>'+t('Owner contact')+'</h3><div class="locked">🔒 '+t('Shown after the owner accepts your request')+'</div></div>';
+ const mine=REQS.filter(x=>x.lid===L.id&&x.fid===S.me&&['pending','accepted'].includes(x.status));
+ if(mine.length)h+='<div class="msg info">You already have a request here: '+mine.map(x=>fmt(x.s)+'–'+fmt(x.e)+' '+stBadge(x.status)).join(' ')+' <a href="#" data-act="tab" data-v="mine">See details</a></div>';
+ h+='<div class="card" id="calbox"><h3>📅 '+t('Select dates on the calendar')+'</h3>'+(!sel.s?'<div class="msg info">'+t('Tap the first day you need it')+'</div>':!sel.e?'<div class="msg info">'+t('Tap the last day, or choose how long')+'<div class="btns">'+[[1,'1 day'],[2,'2 days'],[3,'3 days'],[7,'1 week']].map(x=>'<button class="chip" data-act="len" data-n="'+x[0]+'">'+t(x[1])+'</button>').join('')+'</div></div>':'<div class="btns" style="margin:0 0 8px"><button class="chip" data-act="clearsel">✕ '+t('Clear dates')+'</button></div>')+calHtml(L);
+ let c=null,ok=false;
+ if(sel.s){
+  const e=sel.e||sel.s;c=rangeCheck(L,sel.s,e);ok=c.ok;
+  h+='<div class="msg '+(c.ok?(c.pend?'warn':'ok'):'bad')+'"><b>'+fmt(sel.s)+(e!==sel.s?' – '+fmt(e):'')+' ('+nDays(sel.s,e)+' day'+(nDays(sel.s,e)>1?'s':'')+')</b><br>'+
+   (c.ok?(c.pend?t('Free, but another farmer has already asked for some of these days. The owner will decide.'):t('These dates are free.')):
+   ({booked:t('Some of these days are already booked.'),off:t('Some days are outside the dates this owner offers.'),past:'A selected day is in the past.',long:'Please request 30 days or fewer.',order:'End date must be after start date.'}[c.reason]))+'</div>';
+  if(!c.ok&&c.reason!=='long'&&c.reason!=='order'){
+   const nf=nextFree(L,nDays(sel.s,e),sel.s),al=alternatives(L,sel.s,e);
+   h+='<div class="msg info"><b>'+t('Other options')+'</b><br>'+(nf?'• Same '+t(L.type).toLowerCase()+' is free for '+nDays(sel.s,e)+' day(s) from <b>'+fmt(nf)+'</b> <button class="btn sec" style="min-height:36px;padding:4px 10px" data-act="shift" data-d="'+nf+'">'+t('Use these dates')+'</button><br>':'• This item has no free slot of that length.<br>')+
+   (al.length?'• '+t('Nearby alternatives')+' free on your dates:'+al.map(a=>'<div style="margin:4px 0"><button class="btn sec" style="min-height:36px;padding:4px 10px" data-act="open" data-keep="1" data-id="'+a.id+'">'+esc(a.name)+' · '+esc(a.village)+' · ~'+dist(S.home,a.village)+' km · '+rs(a.price)+'</button></div>').join(''):'• No other '+t(L.type).toLowerCase()+' is free on those dates.')+'</div>';
+  }
+ }
+ if(ok){
+  h+='<div id="reqform"></div><label for="us">'+t('Intended use')+'</label><select id="us" data-f="form.use">'+USES.map(u=>'<option '+(F.use===u?'selected':'')+'>'+u+'</option>').join('')+'</select>'+
+  '<label for="ac">'+t('Number of acres')+'</label><input id="ac" type="number" min="0" inputmode="decimal" value="'+esc(F.acres)+'" data-f="form.acres">'+
+  '<label>'+t('Pickup or delivery')+'</label><div class="chips"><label class="check"><input type="radio" name="ho" value="pickup" data-f="form.handover" data-r="1" '+(F.handover==='pickup'||!L.delivery?'checked':'')+'> '+t('Pickup')+'</label>'+
+  (L.delivery?'<label class="check"><input type="radio" name="ho" value="delivery" data-f="form.handover" data-r="1" '+(F.handover==='delivery'?'checked':'')+'> '+t('Delivery')+' (+'+rs(L.fee)+')</label>':'')+'</div>'+
+  '<label for="nt">'+t('Message to owner (optional)')+'</label><textarea id="nt" rows="2" data-f="form.note" placeholder="e.g. preferred time, field location">'+esc(F.note)+'</textarea>'+
+  '<p><b>'+t('Estimated cost')+': '+rs(cost(L,sel.s,sel.e||sel.s,L.delivery?F.handover:'pickup'))+'</b><br><span class="mut sm">'+t('Rental only. Fuel and driver are agreed with the owner. Payment is made directly to the owner.')+'</span></p>'+
+  '<button class="btn full" data-act="send" data-id="'+L.id+'">'+t('Send request')+'</button>';
+ }
+ h+='</div>';
+ const rv=REVS[L.id]||[];
+ h+='<div class="card"><h3>'+t('Reviews')+' ('+rv.length+')</h3>'+(rv.length?rv.map((x,i)=>'<div style="margin:8px 0">'+stars(x.s)+' <b>'+esc(x.n)+'</b><div class="sm">'+esc(x.c)+'</div><button class="back sm" data-act="reportrev" style="min-height:32px">Report review</button></div>').join(''):'<p class="mut sm">No reviews yet. Reviews can be left after a completed rental.</p>')+
+  '<div class="btns"><button class="btn sec" data-act="reportlist" data-id="'+L.id+'">🚩 '+t('Report')+' listing</button></div></div>';
+ h+='<div class="stick"><div><b class="price">'+rs(L.price)+'</b><span class="sm mut"> /'+t('Per day').toLowerCase()+'</span>'+(ok?'<br><span class="sm"><b>'+t('Total')+' '+rs(cost(L,sel.s,sel.e||sel.s,L.delivery?F.handover:'pickup'))+'</b></span>':'')+'</div><button class="btn" data-act="'+(ok?'gotoform':'gotocal')+'">'+(ok?t('Send request')+' ↓':t('Pick dates'))+'</button></div>';
+ return h;
+}
+
+function vMine(){
+ const mine=REQS.filter(r=>r.fid===S.me).sort((a,b)=>b.id.localeCompare(a.id,undefined,{numeric:true}));
+ let h='<h2>'+t('My requests')+'</h2>'+(S.justSent?'<div class="msg ok"><b>✅ '+t('Request sent!')+'</b><br>'+t('The owner reviews it (usually within a day). The status here changes to Accepted or Declined. Once accepted, the owner’s phone number appears here.')+'</div>':'');
+ if(!mine.length)h+='<div class="msg info">No requests yet. Search for equipment and send one.</div>';
+ mine.forEach(r=>{
+  const L=byId(r.lid),o=OWN[L.owner];
+  h+='<div class="card"'+(r.id===S.justSent?' style="border:2px solid var(--g)"':'')+'><div class="item" style="cursor:default">'+thumb(L)+'<div class="info"><div class="t">'+esc(L.name)+'</div><div class="mut sm">'+fmt(r.s)+' – '+fmt(r.e)+' · '+nDays(r.s,r.e)+' day(s) · '+esc(r.use)+'</div><div>'+stBadge(r.status)+' <span class="badge">'+rs(cost(L,r.s,r.e,r.handover))+'</span>'+(!r.seen&&['accepted','declined'].includes(r.status)?'<span class="badge info">★ '+t('New')+'</span>':'')+'</div></div></div>';
+  if(r.status==='pending')h+='<div class="msg warn">'+t('Waiting for the owner. Your contact details are not shared until the owner accepts.')+'</div><div class="btns"><button class="btn sec" data-act="cancelreq" data-id="'+r.id+'">'+(S.confirm===r.id?t('Tap again to confirm'):t('Cancel request'))+'</button></div>';
+  if(r.status==='accepted')h+='<div class="contact"><b>'+t('Owner contact')+'</b><br>👤 '+esc(o.name)+' '+(o.id?'<span class="badge ok">🪪 ID verified</span>':'<span class="badge warn">ID not verified</span>')+'<br>📞 <a href="tel:'+o.phone.replace(/\s/g,'')+'">'+esc(o.phone)+'</a> (sample number)<br>📍 '+(r.handover==='delivery'?'Delivery to '+esc(r.fvil)+(L.fee?' (+'+rs(L.fee)+')':''):'Pickup at '+esc(L.village))+
+   (r.ownerNote?'<br>💬 “'+esc(r.ownerNote)+'”':'')+'</div><div class="btns"><a class="btn" href="tel:'+o.phone.replace(/\s/g,'')+'">📞 '+t('Call owner')+'</a><button class="btn sec" data-act="complete" data-id="'+r.id+'">'+t('Mark completed')+' (demo)</button></div>';
+  if(r.status==='declined'){
+   h+='<div class="msg bad">The owner could not accept these dates.'+(r.ownerNote?' “'+esc(r.ownerNote)+'”':'')+'</div><div class="btns"><button class="btn" data-act="findalt" data-id="'+r.id+'">Find alternatives for these dates</button></div>';
+  }
+  if(r.status==='completed'&&!r.reviewed){
+   const v=S.rev[r.id]||{s:5,c:''};
+   h+='<div class="msg info"><b>How was it?</b><label for="rs'+r.id+'">Rating</label><select id="rs'+r.id+'" data-f="rev.'+r.id+'.s" data-n="1">'+[5,4,3,2,1].map(n=>'<option value="'+n+'" '+(v.s==n?'selected':'')+'>'+'★'.repeat(n)+' ('+n+')</option>').join('')+'</select>'+
+    '<label for="rc'+r.id+'">Comment</label><textarea id="rc'+r.id+'" rows="2" data-f="rev.'+r.id+'.c">'+esc(v.c)+'</textarea><div class="btns"><button class="btn" data-act="review" data-id="'+r.id+'">'+t('Submit review')+'</button></div></div>';
+  }
+  if(r.status==='completed'&&r.reviewed)h+='<div class="msg ok">Thanks for your review.</div>';
+  h+='</div>';
+ });
+ return h;
+}
+
+function myListings(){return LST.filter(l=>l.owner===S.ownerId)}
+function vOwnerList(){
+ const pw=REQS.filter(r=>myListings().some(l=>l.id===r.lid)&&r.status==='pending').length;
+ let h=(pw?'<div class="msg warn"><b>📥 '+pw+' '+t('requests waiting')+'</b><div class="btns"><button class="btn" data-act="tab" data-v="reqs">'+t('Requests')+' →</button></div></div>':'')+'<h2>'+t('My equipment')+'</h2><button class="btn full" data-act="new">＋ '+t('Add equipment')+'</button><div style="height:12px"></div>';
+ myListings().forEach(l=>{
+  const p=reqsFor(l.id,['pending']).length,nb=l.blocked.concat(reqsFor(l.id,['accepted']).map(r=>[r.s,r.e])).filter(b=>b[1]>=off(0)).sort()[0];
+  h+='<div class="card item" style="cursor:default">'+thumb(l)+'<div class="info"><div class="t">'+esc(l.name)+'</div><div class="mut sm">'+t(l.type)+' · '+esc(l.village)+' · '+rs(l.price)+'/day</div>'+
+  '<div>'+(l.active?'<span class="badge ok">● '+t('Published')+'</span>':'<span class="badge">⏸ '+t('Paused')+'</span>')+(p?'<span class="badge warn">'+p+' pending</span>':'')+(l.insp?'<span class="badge ok">🔧 '+t('Inspected')+'</span>':'<span class="badge warn">Awaiting inspection</span>')+'</div>'+
+  '<div class="sm mut">'+(nb?'Next booked: '+fmt(nb[0])+' – '+fmt(nb[1]):'No bookings yet')+'</div>'+
+  '<div class="btns"><button class="btn sec" data-act="edit" data-id="'+l.id+'">'+t('Edit')+'</button><button class="btn sec" data-act="toggle" data-id="'+l.id+'">'+t(l.active?'Pause':'Publish')+'</button></div></div></div>';
+ });
+ return h;
+}
+
+function vForm(){
+ const D=S.draft;
+ const sel=(id,f,opts,lab)=>'<label for="'+id+'">'+lab+'</label><select id="'+id+'" data-f="draft.'+f+'">'+opts.map(o=>'<option value="'+o+'" '+(D[f]===o?'selected':'')+'>'+esc(t(o))+'</option>').join('')+'</select>';
+ let h='<button class="back" data-act="cancelform">← '+t('Back')+'</button><div class="card"><h2>'+(S.editId?t('Edit'):t('Add equipment'))+'</h2>'+(S.err?'<div class="msg bad" role="alert">⚠ '+esc(S.err)+'</div>':'')+
+ sel('fty','type',Object.keys(TYPES),'Equipment type')+
+ '<label for="fnm">Name / model</label><input id="fnm" type="text" maxlength="60" value="'+esc(D.name)+'" data-f="draft.name" placeholder="e.g. Mahindra 45 HP tractor">'+
+ sel('fvl','village',Object.keys(VIL),'Village')+
+ '<div class="row2"><div><label for="fpr">'+t('Price per day')+' (₹)</label><input id="fpr" type="number" min="0" inputmode="numeric" value="'+esc(D.price)+'" data-f="draft.price"></div><div>'+sel('fcd','cond',CONDS,t('Condition'))+'</div></div>'+
+ '<label for="frd">Service area radius (km)</label><input id="frd" type="number" min="1" inputmode="numeric" value="'+esc(D.radius)+'" data-f="draft.radius">'+
+ '<label class="check"><input type="checkbox" data-f="draft.delivery" data-r="1" '+(D.delivery?'checked':'')+'> I can deliver</label>'+(D.delivery?'<label for="ffe">Delivery fee (₹)</label><input id="ffe" type="number" min="0" inputmode="numeric" value="'+esc(D.fee)+'" data-f="draft.fee">':'')+
+ '<div class="row2"><div><label for="ffr">Available from</label><input id="ffr" type="date" value="'+D.from+'" data-f="draft.from"></div><div><label for="fto">Available until</label><input id="fto" type="date" value="'+D.to+'" data-f="draft.to"></div></div>'+
+ '<label for="fds">Description</label><textarea id="fds" rows="3" maxlength="300" data-f="draft.desc" placeholder="Fuel, driver, condition notes">'+esc(D.desc)+'</textarea>'+
+ '<label for="fph">Photo (optional)</label><input id="fph" type="file" accept="image/*">'+(D.photo?'<div class="thumb" style="width:120px;height:90px;margin-top:6px"><img alt="Preview" src="'+D.photo+'"></div>':'')+
+ '<h3 style="margin-top:14px">Dates you are unavailable</h3>'+(D.blocked.length?D.blocked.map((b,i)=>'<div>🚫 '+fmt(b[0])+' – '+fmt(b[1])+' <button class="back" data-act="delblock" data-i="'+i+'">Remove</button></div>').join(''):'<p class="mut sm">None. Block days when you use the machine yourself.</p>')+
+ '<div class="row2"><div><input type="date" aria-label="Block from" value="'+(D.bs||'')+'" data-f="draft.bs"></div><div><input type="date" aria-label="Block to" value="'+(D.be||'')+'" data-f="draft.be"></div></div><div class="btns"><button class="btn sec" data-act="addblock">Block these dates</button></div>'+
+ '<div class="btns"><button class="btn" data-act="saveform">'+t('Save')+'</button><button class="btn sec" data-act="cancelform">Cancel</button></div></div>';
+ return h;
+}
+
+function vOwnerReqs(){
+ const ids=myListings().map(l=>l.id),rq=REQS.filter(r=>ids.includes(r.lid)).sort((a,b)=>(a.status==='pending'?0:1)-(b.status==='pending'?0:1)||a.s.localeCompare(b.s));
+ let h='<h2>'+t('Requests')+'</h2>';
+ if(!rq.length)h+='<div class="msg info">No requests yet.</div>';
+ rq.forEach(r=>{
+  const L=byId(r.lid);
+  h+='<div class="card"><div class="t">'+esc(L.name)+'</div><div>'+stBadge(r.status)+'</div><div class="sm" style="margin-top:6px">👤 <b>'+esc(r.fname)+'</b> · '+esc(r.fvil)+' (~'+dist(L.village,r.fvil)+' km)<br>📅 '+fmt(r.s)+' – '+fmt(r.e)+' ('+nDays(r.s,r.e)+' day(s))<br>🌱 '+esc(r.use)+(r.acres?' · '+esc(r.acres)+' acres':'')+'<br>🚚 '+(r.handover==='delivery'?t('Delivery'):t('Pickup'))+' · '+rs(cost(L,r.s,r.e,r.handover))+(r.note?'<br>💬 “'+esc(r.note)+'”':'')+'</div>';
+  if(r.status==='pending'){
+   const clash=REQS.some(x=>x.id!==r.id&&x.lid===r.lid&&x.status==='accepted'&&x.s<=r.e&&r.s<=x.e)||L.blocked.some(b=>b[0]<=r.e&&r.s<=b[1]);
+   const others=REQS.filter(x=>x.id!==r.id&&x.lid===r.lid&&x.status==='pending'&&x.s<=r.e&&r.s<=x.e);
+   if(clash)h+='<div class="msg bad">These dates overlap a booking or blocked days. You can only decline.</div>';
+   else if(others.length)h+='<div class="msg warn">Overlaps another pending request ('+others.map(x=>esc(x.fname)).join(', ')+'). Accepting this one will automatically decline the overlapping request.</div>';
+   h+='<label for="on'+r.id+'">Note to farmer (pickup place, time…)</label><input id="on'+r.id+'" type="text" maxlength="120" value="'+esc(S.notes[r.id]||'')+'" data-f="notes.'+r.id+'"><div class="btns"><button class="btn" '+(clash?'disabled':'')+' data-act="accept" data-id="'+r.id+'">✓ '+t('Accept')+'</button><button class="btn red" data-act="decline" data-id="'+r.id+'">✕ '+(S.confirm===r.id?t('Tap again to confirm'):t('Decline'))+'</button></div>';
+  }
+  if(r.status==='accepted')h+='<div class="msg ok sm">Your phone number is now visible to this farmer.</div>';
+  h+='</div>';
+ });
+ return h;
+}
+
+function vModal(){
+ const m=S.modal;if(!m)return'';
+ let b='';
+ if(m.k==='cmp'){
+  const ls=S.cmp.map(byId).filter(Boolean),f=S.filt,hasD=f.from&&f.to&&f.to>=f.from;
+  const row=(lab,fn)=>'<tr><th scope="row">'+lab+'</th>'+ls.map(l=>'<td>'+fn(l)+'</td>').join('')+'</tr>';
+  b='<h2>'+t('Compare')+'</h2><div style="overflow-x:auto"><table><tr><th></th>'+ls.map(l=>'<th>'+esc(l.name)+'</th>').join('')+'</tr>'+
+  row('Price/day',l=>'<b>'+rs(l.price)+'</b>')+row(t('Condition'),l=>t(l.cond))+row('Distance',l=>'~'+dist(S.home,l.village)+' km')+
+  row('Service area',l=>'≤ '+l.radius+' km')+row('Handover',l=>l.delivery?'Pickup / delivery '+rs(l.fee):'Pickup only')+
+  row('Rating',l=>rating(l)?'★ '+rating(l).toFixed(1):'New')+row('Owner ID',l=>OWN[l.owner].id?'✓ Verified':'Not verified')+row('Inspected',l=>l.insp?'✓ Yes':'No')+
+  row(hasD?'Your dates':t('Next free'),l=>hasD?(rangeCheck(l,f.from,f.to).ok?'✓ Free':'✕ Not free'):(nextFree(l,1,off(0))?fmt(nextFree(l,1,off(0))):'–'))+
+  '</table></div><div class="btns">'+ls.map(l=>'<button class="btn sec" data-act="open" data-id="'+l.id+'">Open '+esc(l.name.split(' ').slice(0,2).join(' '))+'</button>').join('')+'<button class="btn sec" data-act="cmpclear">Clear</button></div>';
+ }
+ if(m.k==='report')b='<h2>Report this listing</h2><p class="sm mut">Reports are reviewed by the platform team. Reporting does not reveal your identity to the owner.</p>'+
+  ['Wrong price or details','Equipment not as described','Suspicious or fake listing','Unsafe or abusive behaviour'].map(r=>'<div class="btns"><button class="btn sec full" data-act="sendreport">'+r+'</button></div>').join('');
+ return'<div class="modal" data-act="closemodal" role="dialog" aria-modal="true"><div class="sheet" data-stop="1">'+b+'<div class="btns"><button class="btn full" data-act="closemodal">Close</button></div></div></div>';
+}
+
+function render(){
+ const y=window.scrollY||0;save();
+ document.documentElement.lang=S.lang;document.body.classList.toggle('big',S.big);
+const upd=REQS.filter(r=>r.fid===S.me&&['accepted','declined'].includes(r.status)&&!r.seen).length;
+ const pend=REQS.filter(r=>r.status==='pending'&&myListings().some(l=>l.id===r.lid)).length;
+ let h='<div class="top"><div class="row"><div class="logo">🌾 KhetiKiraya</div>'+
+  '<button class="tg" aria-pressed="'+(S.lang==='en')+'" data-act="lang" data-v="en">EN</button><button class="tg" aria-pressed="'+(S.lang==='hi')+'" data-act="lang" data-v="hi">हिन्दी</button>'+
+  '<button class="tg" aria-pressed="'+S.lite+'" data-act="lite" title="Hide photos to save mobile data">📶 '+t('Data saver')+'</button><button class="tg" aria-pressed="'+S.big+'" data-act="big" aria-label="'+t('Large text')+'">A+</button></div>'+
+  '<div class="seg" role="group" aria-label="Role"><button aria-pressed="'+(S.role==='farmer')+'" data-act="role" data-v="farmer">🧑‍🌾 '+t('Farmer')+'</button><button aria-pressed="'+(S.role==='owner')+'" data-act="role" data-v="owner">🚜 '+t('Owner')+'</button></div></div><main>';
+ if(S.role==='farmer')h+=S.tab==='mine'?vMine():S.view?vDetail(byId(S.view)):vFind();
+ else h+=S.draft?vForm():S.tab==='reqs'?vOwnerReqs():vOwnerList();
+ h+='<div class="foot">Prototype · sample data · simulated bookings · <button class="back sm" data-act="reset" style="min-height:32px">Reset demo</button></div></main>';
+ const tabs=S.role==='farmer'?[['find','🔍 '+t('Find equipment')],['mine','📋 '+t('My requests')+(upd&&S.tab!=='mine'?'<span class="n">'+upd+'</span>':'')]]:[['list','🚜 '+t('My equipment')],['reqs','📥 '+t('Requests')+(pend?'<span class="n">'+pend+'</span>':'')]];
+ const cur=S.role==='farmer'?(S.tab==='mine'?'mine':'find'):(S.tab==='reqs'?'reqs':'list');
+ h+='<nav class="nav"><div>'+tabs.map(x=>'<button aria-pressed="'+(cur===x[0])+'" data-act="tab" data-v="'+x[0]+'">'+x[1]+'</button>').join('')+'</div></nav>'+vModal();
+ document.getElementById('app').innerHTML=h;
+ if(S.restore!=null){window.scrollTo(0,S.restore);S.restore=null}else window.scrollTo(0,y);
+ if(S.role==='farmer'&&S.tab==='mine')REQS.forEach(r=>{if(r.fid===S.me&&['accepted','declined'].includes(r.status))r.seen=true});
+ if(S.focus){const fid=S.focus===true?'reqform':S.focus;S.focus=false;const f=document.getElementById(fid);if(f&&f.scrollIntoView)f.scrollIntoView({block:'center',behavior:'smooth'})}
+}
+let tt;
+function toast(m){const e=document.getElementById('toast');e.textContent=m;e.className='on';clearTimeout(tt);tt=setTimeout(()=>{e.className=''},5000)}
+
+/* ---------- actions ---------- */
+function setPath(p,v){const k=p.split('.');let o=S;for(let i=0;i<k.length-1;i++){if(o[k[i]]==null)o[k[i]]={};o=o[k[i]]}o[k[k.length-1]]=v}
+function openListing(id,keep){
+ if(S.view===null)S.listY=window.scrollY||0;
+ S.view=id;S.form.use=DEFUSE[byId(id).type]||'Other';S.form.handover='pickup';
+ if(!keep){S.sel=S.filt.from&&S.filt.to&&S.filt.to>=S.filt.from?{s:S.filt.from,e:S.filt.to}:{s:'',e:''}}
+ const b=S.sel.s?parse(S.sel.s):new Date();S.cal={y:b.getFullYear(),m:b.getMonth()};
+ S.modal=null;render();window.scrollTo(0,0);
+}
+function blankDraft(){return{type:'Tractor',name:'',village:'Rampur',price:'',cond:'Good',radius:20,delivery:false,fee:0,from:off(0),to:off(60),desc:'',photo:'',blocked:[],bs:'',be:''}}
+function act(a,d,el){
+ if(a!=='decline'&&a!=='cancelreq')S.confirm='';
+ const F={
+  role(){S.role=d.v;S.tab=d.v==='farmer'?'find':'list';S.view=null;S.draft=null;S.modal=null;if(d.v==='owner')toast('You are now Suresh Patel, equipment owner (demo)')},
+  tab(){S.tab=d.v;S.view=null;S.draft=null;S.modal=null;if(d.v!=='mine')S.justSent=null;window.scrollTo(0,0)},
+  hidedemo(){S.hideDemo=true},
+  more(){S.more=!S.more},lang(){S.lang=d.v},gotoform(){S.focus=true},gotocal(){S.focus='calbox'},
+  speak(){try{const L=byId(d.id),dd=dist(S.home,L.village),hi=S.lang==='hi';const txt=hi?L.name+'। किराया '+L.price+' रुपये प्रति दिन। '+L.village+' गांव, लगभग '+dd+' किलोमीटर दूर। हालत '+t(L.cond)+'।':L.name+'. Rent '+L.price+' rupees per day. In '+L.village+', about '+dd+' kilometres away. Condition: '+L.cond+'.';const u=new SpeechSynthesisUtterance(txt);u.lang=hi?'hi-IN':'en-IN';speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){toast('Audio is not available on this device')}return 1},
+  quick(){S.filt.from=off(+d.a);S.filt.to=off(+d.a+ +d.n-1)},cleard(){S.filt.from='';S.filt.to=''},
+  clearf(){S.filt={type:'',km:0,from:'',to:'',sort:'near',ver:false}},
+  len(){S.sel.e=addDays(S.sel.s,+d.n-1);S.focus=true},clearsel(){S.sel={s:'',e:''}},
+  lite(){S.lite=!S.lite;toast(S.lite?'Data saver on: photos are hidden':'Photos shown')},
+  big(){S.big=!S.big},
+  type(){S.filt.type=d.v},
+  open(){openListing(d.id,d.keep);return 1},
+  back(){S.view=null;S.restore=S.listY},
+  cprev(){S.cal.m--;if(S.cal.m<0){S.cal.m=11;S.cal.y--}},
+  cnext(){S.cal.m++;if(S.cal.m>11){S.cal.m=0;S.cal.y++}},
+  day(){const L=byId(S.view),k=d.d,st=dayState(L,k);
+   if(st==='booked'){toast('That day is already booked');return}
+   if(!S.sel.s||S.sel.e||k<S.sel.s)S.sel={s:k,e:''};else{S.sel.e=k;S.focus=true}},
+  shift(){const L=byId(S.view),n=nDays(S.sel.s,S.sel.e||S.sel.s);S.sel={s:d.d,e:addDays(d.d,n-1)};S.focus=true;const b=parse(d.d);S.cal={y:b.getFullYear(),m:b.getMonth()}},
+  cmp(){const i=S.cmp.indexOf(d.id);if(i>=0)S.cmp.splice(i,1);else if(S.cmp.length<3)S.cmp.push(d.id);else{toast('You can compare up to 3 items');}},
+  cmpopen(){S.modal={k:'cmp'}},cmpclear(){S.cmp=[];S.modal=null},
+  closemodal(){S.modal=null},
+  reportlist(){S.modal={k:'report'}},
+  sendreport(){S.modal=null;toast('Report sent to the platform team (simulated). Thank you.')},
+  reportrev(){toast('Review reported for moderation (simulated)')},
+  send(){
+   const L=byId(d.id),s=S.sel.s,e=S.sel.e||S.sel.s,c=rangeCheck(L,s,e);
+   if(!c.ok){toast('Those dates are not available');return}
+   REQS.push({id:'r'+(++SEQ),lid:L.id,fid:S.me,fname:S.myName,fvil:S.home,s,e,use:S.form.use,acres:S.form.acres,handover:L.delivery?S.form.handover:'pickup',status:'pending',note:S.form.note,ownerNote:''});
+   S.justSent='r'+SEQ;S.sel={s:'',e:''};S.form.note='';S.tab='mine';S.view=null;toast('Request sent. The owner will be notified.');window.scrollTo(0,0)},
+  cancelreq(){if(S.confirm!==d.id){S.confirm=d.id;return}S.confirm='';const r=REQS.find(x=>x.id===d.id);r.status='cancelled';toast('Request cancelled')},
+  findalt(){const r=REQS.find(x=>x.id===d.id),L=byId(r.lid);S.filt.type=L.type;S.filt.from=r.s>=off(0)?r.s:off(0);S.filt.to=r.e>=S.filt.from?r.e:S.filt.from;S.tab='find';S.view=null;window.scrollTo(0,0)},
+  complete(){REQS.find(x=>x.id===d.id).status='completed';toast('Marked as completed. You can now leave a review.')},
+  review(){const r=REQS.find(x=>x.id===d.id),v=S.rev[r.id]||{s:5,c:''};(REVS[r.lid]=REVS[r.lid]||[]).push({n:S.myName.split(' ')[0]+' '+S.myName.split(' ')[1][0]+'.',s:+v.s||5,c:v.c||'(no comment)'});r.reviewed=true;toast('Review published')},
+  accept(){
+   const r=REQS.find(x=>x.id===d.id);r.status='accepted';r.seen=false;r.ownerNote=S.notes[r.id]||'';let n=0;
+   REQS.forEach(x=>{if(x!==r&&x.lid===r.lid&&x.status==='pending'&&x.s<=r.e&&r.s<=x.e){x.status='declined';x.ownerNote='Dates were booked by another farmer.';n++}});
+   toast('Accepted. Contact details shared with '+r.fname+'.'+(n?' '+n+' overlapping request auto-declined.':''))},
+  decline(){if(S.confirm!==d.id){S.confirm=d.id;return}S.confirm='';const r=REQS.find(x=>x.id===d.id);r.status='declined';r.seen=false;r.ownerNote=S.notes[r.id]||'';toast('Request declined')},
+  toggle(){const l=byId(d.id);l.active=!l.active;toast(l.active?'Listing published':'Listing paused and hidden from search')},
+  new(){S.editId=null;S.err='';S.draft=blankDraft()},
+  edit(){const l=byId(d.id);S.editId=l.id;S.draft={type:l.type,name:l.name,village:l.village,price:l.price,cond:l.cond,radius:l.radius,delivery:l.delivery,fee:l.fee,from:l.from,to:l.to,desc:l.desc,photo:l.photo,blocked:l.blocked.map(b=>b.slice()),bs:'',be:''};window.scrollTo(0,0)},
+  cancelform(){S.draft=null;S.editId=null;S.err=''},
+  addblock(){const D=S.draft;if(!D.bs||!D.be||D.be<D.bs){toast('Pick a valid start and end date');return}D.blocked.push([D.bs,D.be]);D.bs=D.be=''},
+  delblock(){S.draft.blocked.splice(+d.i,1)},
+  saveform(){
+   const D=S.draft;
+   if(!D.name.trim()){S.err='Please enter a name for the equipment.';S.restore=0;return}
+   if(!(+D.price>0)){S.err='Please enter a price per day (more than 0).';S.restore=0;return}
+   if(!D.from||!D.to||D.to<D.from){S.err='“Available until” must be on or after “Available from”.';S.restore=0;return}
+   const v={type:D.type,name:D.name.trim(),village:D.village,price:+D.price,cond:D.cond,radius:+D.radius||10,delivery:!!D.delivery,fee:D.delivery?+D.fee||0:0,from:D.from,to:D.to,desc:D.desc,photo:D.photo,blocked:D.blocked};
+   if(S.editId)Object.assign(byId(S.editId),v);else LST.push(Object.assign({id:'l'+(++SEQ),owner:S.ownerId,insp:false,active:true},v));
+   toast(S.editId?'Listing updated':'Listing published. It will show “Not yet inspected” until verified.');S.draft=null;S.editId=null;S.err='';window.scrollTo(0,0)},
+  reset(){initData();Object.assign(S,{view:null,draft:null,modal:null,cmp:[],sel:{s:'',e:''},tab:S.role==='farmer'?'find':'list',notes:{},rev:{}});toast('Demo data reset')}
+ };
+ if(F[a]){if(F[a]()===1)return;render()}
+}
+document.addEventListener('click',e=>{
+ const st=e.target.closest('[data-stop]'),b=e.target.closest('[data-act]');
+ if(!b||(st&&!st.contains(b)))return;
+ if(b.tagName==='INPUT')return;
+ if(b.tagName==='A')e.preventDefault();
+ act(b.dataset.act,b.dataset,b);
+});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.item[role=button]')){e.preventDefault();act('open',e.target.dataset,e.target)}});
+document.addEventListener('input',e=>{
+ const el=e.target;if(el.type==='file')return;
+ if(el.dataset&&el.dataset.f&&!(el.dataset.r&&el.type!=='text')){
+  if(el.type==='radio'&&!el.checked)return;
+  setPath(el.dataset.f,el.type==='checkbox'?el.checked:el.dataset.n?+el.value:el.value);
+ }
+});
+document.addEventListener('change',e=>{
+ const el=e.target;
+ if(el.dataset&&el.dataset.act==='cmp'){act('cmp',el.dataset,el);return}
+ if(el.type==='file'){
+  const f=el.files&&el.files[0];if(!f)return;
+  const rd=new FileReader();rd.onload=()=>{const im=new Image();im.onload=()=>{const c=document.createElement('canvas'),k=Math.min(1,480/Math.max(im.width,im.height));c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);S.draft.photo=c.toDataURL('image/jpeg',.6);render()};im.src=rd.result};rd.readAsDataURL(f);return;
+ }
+ if(el.dataset&&el.dataset.f){
+  if(el.type==='radio'&&!el.checked)return;
+  setPath(el.dataset.f,el.type==='checkbox'?el.checked:el.dataset.n?+el.value:el.value);
+  if(el.dataset.f==='filt.from'&&S.filt.to&&S.filt.to<S.filt.from)S.filt.to=S.filt.from;
+  if(el.dataset.f==='filt.from'&&!S.filt.to)S.filt.to=S.filt.from;
+  if(el.dataset.r)render();
+ }
+});
+render();
+</script>
+</body>
+</html>
